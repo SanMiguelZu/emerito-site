@@ -76,7 +76,7 @@ const crew = [
         />
         <div class="absolute left-1/2 -translate-x-1/2 w-[113%] bottom-[-11%] flex items-end justify-center gap-[1%]">
           {crew.map((c) => (
-            <img
+            <img loading="lazy" decoding="async"
               src={c.turnaround}
               alt={`${c.name}, turnaround del personaje`}
               class:list={['pointer-events-none', 'w-[37%]']}

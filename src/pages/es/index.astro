@@ -170,9 +170,9 @@ const needs = [
             >
               <div class="overflow-hidden bg-ocean relative aspect-[16/10]">
                 {p.media.type === 'video' ? (
-                  <video src={p.media.src} autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+                  <video src={p.media.src} muted loop playsinline preload="none" data-autoplay class="w-full h-full object-cover"></video>
                 ) : (
-                  <img src={p.media.src} alt={'alt' in p.media ? p.media.alt : ''} class="w-full h-full object-cover" />
+                  <img loading="lazy" decoding="async" src={p.media.src} alt={'alt' in p.media ? p.media.alt : ''} class="w-full h-full object-cover" />
                 )}
                 <span class="pop-badge-sans absolute top-3.5 left-3.5 text-[10px] px-2.5 py-1 bg-orange text-blue-black -rotate-3">{p.label}</span>
               </div>
@@ -229,7 +229,7 @@ const needs = [
           <!-- Izquierda: cuadro grande, video turntable, ocupa toda la altura de columna -->
           <a href="/es/oficio/proceso-de-personaje-3d/" class="pop-card pop-tile pop-border pop-shadow-md flex flex-col rounded-[22px] overflow-hidden bg-skill-blue">
             <div class="flex-1 min-h-[340px] overflow-hidden bg-ocean relative">
-              <video src="/images/Personajes/YellowFrog/turntable.mp4" autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+              <video src="/images/Personajes/YellowFrog/turntable.mp4" muted loop playsinline preload="none" data-autoplay class="w-full h-full object-cover"></video>
               <span class="pop-badge-sans absolute top-3.5 left-3.5 text-[10px] px-2.5 py-1 bg-orange text-blue-black">Proceso de personaje</span>
             </div>
             <div class="p-[16px_20px_18px]">

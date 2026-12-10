@@ -73,7 +73,7 @@ const projects = [
           >
             <div class:list={['overflow-hidden bg-ocean relative', i === 0 ? 'aspect-[16/7]' : 'aspect-[16/10]']}>
               {p.media.type === 'video' ? (
-                <video src={p.media.src} autoplay muted loop playsinline class="w-full h-full object-cover"></video>
+                <video src={p.media.src} muted loop playsinline preload="none" data-autoplay class="w-full h-full object-cover"></video>
               ) : (
                 <img src={p.media.src} alt={'alt' in p.media ? p.media.alt : ''} class="w-full h-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
               )}

@@ -8,7 +8,7 @@ const stages = [
     title: 'Concepto y exploración',
     desc: 'Todo personaje empieza como una pregunta: ¿quién es esto y qué representa? Empieza como páginas de opciones — siluetas, pruebas de color y actitudes — hasta que un diseño se niega a ser descartado.',
     media: [
-      { type: 'img', src: '/images/Personajes/YellowFrog/Opciones.png', alt: 'Opciones de diseño de personaje — tres variaciones tempranas', caption: 'Opciones', fit: 'natural' },
+      { type: 'img', src: '/images/Personajes/YellowFrog/Opciones.webp', alt: 'Opciones de diseño de personaje — tres variaciones tempranas', caption: 'Opciones', fit: 'natural' },
       { type: 'img', src: '/images/Personajes/YellowFrog/Sanmiguel Zu_Noise_Low.webp', alt: 'Ilustración de concepto de la rana amarilla', caption: 'Arte de concepto', fit: 'natural' },
     ],
   },
@@ -77,7 +77,7 @@ const stages = [
               {s.media.map((m) => (
                 <figure class="pop-card pop-tile pop-border pop-shadow-md m-0 rounded-[20px] overflow-hidden bg-ocean relative">
                   {m.type === 'video' ? (
-                    <video src={m.src} autoplay muted loop playsinline class="w-full aspect-[4/3] object-cover"></video>
+                    <video src={m.src} muted loop playsinline preload="none" data-autoplay class="w-full aspect-[4/3] object-cover"></video>
                   ) : (
                     <img src={m.src} alt={m.alt ?? ''} class:list={['w-full', 'fit' in m && m.fit === 'natural' ? 'h-auto' : 'aspect-[4/3] object-cover']} loading="lazy" />
                   )}

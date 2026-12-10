@@ -72,7 +72,7 @@ const upNext = [
               {e.media.map((m) => (
                 <figure class="pop-card pop-tile pop-border pop-shadow-md m-0 rounded-[20px] overflow-hidden bg-ocean relative">
                   {m.type === 'video' ? (
-                    <video src={m.src} autoplay muted loop playsinline class="w-full aspect-video object-cover"></video>
+                    <video src={m.src} muted loop playsinline preload="none" data-autoplay class="w-full aspect-video object-cover"></video>
                   ) : (
                     <img src={m.src} alt="" class="w-full aspect-video object-cover" loading="lazy" />
                   )}

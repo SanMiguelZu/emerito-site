@@ -119,6 +119,29 @@ const pageTitle = `${title} | Emerito`;
         { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
       );
       document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) => io.observe(el));
+
+      // Looping videos use preload="none" so nothing downloads until they are
+      // near the viewport (each visit used to pull every mp4 on the page).
+      const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+      const play = (v: HTMLVideoElement) => {
+        v.muted = true;
+        v.play().catch(() => {});
+      };
+      if ('IntersectionObserver' in window) {
+        const vio = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const v = entry.target as HTMLVideoElement;
+              if (entry.isIntersecting) play(v);
+              else if (!v.paused) v.pause();
+            }
+          },
+          { rootMargin: '200px 0px' }
+        );
+        videos.forEach((v) => vio.observe(v));
+      } else {
+        videos.forEach(play);
+      }
     </script>
   </body>
 </html>
